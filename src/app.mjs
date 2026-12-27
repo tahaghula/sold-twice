@@ -33,12 +33,12 @@ function every(){
   $('#every-title').textContent=bad?`${number(bad)} of ${number(c.all)} stories end badly`:`All ${number(c.all)} stories end well`
   $('#every-text').textContent='Each strip is one order the steps can happen in, from top to bottom. Blue is Ana, pink is Ben. Press one to read it.'
   $('#ways').innerHTML=ways.map(w=>`<button type="button" aria-pressed="${w===way}" data-way="${w.id}">${w.name}</button>`).join('')
-  $('#ways').querySelectorAll('button').forEach(b=>b.onclick=()=>{way=ways.find(w=>w.id===b.dataset.way);story=fresh();play();every();$(`[data-way="${way.id}"]`).focus({preventScroll:true})})
+  $('#ways').querySelectorAll('button').forEach(b=>b.onclick=()=>{way=ways.find(w=>w.id===b.dataset.way);story=fresh();play();every();$(`[data-way="${way.id}"]`).focus()})
   $('#orders').className='orders'+(list.length>100?' many':list.length<30?' few':'');$('#orders').innerHTML=list.map(strip).join('')
   $('#orders').onclick=e=>{const b=e.target.closest('[data-i]');if(b)read(+b.dataset.i)}
   $('#key').innerHTML=[c.twice&&`<span class="k twice"></span>${number(c.twice)} sold twice`,c.nothing&&`<span class="k nothing"></span>${number(c.nothing)} paid for nothing`,`<span class="k fine"></span>${number(c.fine)} fine`].filter(Boolean).map(t=>`<span>${t}</span>`).join('')
   $('#way-name').textContent=way.name;$('#way-about').textContent=way.about;$('#way-cost').textContent=way.cost
-  $('#code').innerHTML=way.steps.map(s=>`<li><b>${s.name}</b><code>${s.sql??'the bank takes the money'}</code></li>`).join('')
+  $('#code').innerHTML=way.steps.map(s=>`<li><b>${s.name}</b><code>${s.sql??'the bank takes the money'}</code>${s.ifNot?`<code>If none is left: ${s.ifNot}</code>`:''}</li>`).join('')
   $('#try').textContent=bad?'Break it yourself':'Try to break it';$('#try').onclick=()=>{story=fresh();play();scrollTo({top:0});$('[data-who]').focus({preventScroll:true})}
   $('#read').hidden=true
 }

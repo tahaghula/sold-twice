@@ -14,7 +14,7 @@ npm run docs    # links and counts on the pages match the project
 docker stop sold-twice-pg
 ```
 
-- Use another database with `DATABASE_URL`. The replay works in a schema called `sold_twice_test`, which it deletes at the end.
+- Use another database with `DATABASE_URL`. The replay makes a schema with a new name and deletes only that one.
 - Run one page check with `node test/page.mjs "keyboard"`. The last part is any piece of its name. Set `CHROME_PATH` if Chrome isn't found.
 - When you change a way or add one, update `test/expected.json` and the two tables the docs check names.
 - After a change of look, run `node scripts/share.mjs`. It redraws the picture for shared links.

@@ -14,13 +14,13 @@ export const ways=[
  {id:'seat',name:'One ticket per seat',steps:[look(false,"SELECT 1 - count(*) AS tickets_left FROM seats WHERE seat = '12A'"),pay,{name:'Get the ticket',sql:"INSERT INTO seats (seat, buyer) VALUES ('12A', $1)",
    run:(w,me)=>w.tickets.length?'seat taken':(w.tickets.push(me),w.left--,null),say:(w,no)=>no?'Taken? But I paid!':'It’s mine!'}],
   about:'The database refuses a second ticket for the same seat, whatever the code does.',cost:'Nobody shares a seat any more. But the refusal comes after the payment, so you owe somebody a refund.'},
- {id:'lock',name:'Lock the row',steps:[{name:'Lock and look',sql:'BEGIN; SELECT tickets_left FROM shows WHERE id = 1 FOR UPDATE',waits:w=>w.lock!==null,
+ {id:'lock',name:'Lock the row',steps:[{name:'Lock and look',sql:'BEGIN; SELECT tickets_left FROM shows WHERE id = 1 FOR UPDATE',ifNot:'ROLLBACK',waits:w=>w.lock!==null,
    run:(w,me)=>w.left>0?(w.lock=me,null):'sold out',say:(w,no)=>no?'Oh. Sold out.':'One left. Nobody touch it!'},pay,less,
    {name:'Get the ticket',sql:'INSERT INTO tickets (buyer) VALUES ($1); COMMIT',run:(w,me)=>{w.tickets.push(me);w.lock=null},say:()=>'It’s mine!'}],
   about:'The first person holds the row until they’re done. The other one waits.',cost:'It works. But everybody waits while the bank answers, so a slow bank means a long queue.'},
  {id:'one',name:'One step',steps:[{name:'Take it if it’s there',sql:'UPDATE shows SET tickets_left = tickets_left - 1 WHERE id = 1 AND tickets_left > 0',
    run:w=>w.left>0?(w.left--,null):'sold out',say:(w,no)=>no?'Oh. Sold out.':'I’ve got the last one!'},pay,ticket],
-  about:'Looking and counting down become one step, so nobody fits in between.',cost:'It works, and nobody waits. If the payment fails, you have to put the ticket back.'}]
+  about:'Looking and counting down become one step, so nobody fits in between.',cost:'It works, and any wait is over before the bank is asked. If the payment fails, you have to put the ticket back.'}]
 
 export const start=()=>({left:1,paid:[],tickets:[],lock:null})
 export const fresh=()=>({world:start(),at:[0,0],end:[null,null],log:[]})

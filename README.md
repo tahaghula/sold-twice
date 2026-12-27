@@ -18,7 +18,7 @@ No account, no tracking, no server.
 | Lock the row | 2 | 0 | 0 | Everybody waits while the bank answers |
 | One step | 6 | 0 | 0 | If the payment fails, the ticket has to go back |
 
-The orders are not odds. Most of the bad ones are rare in a real shop, until many people want the same thing at the same moment.
+The counts show which orders can go wrong, not how often. That depends on how many people buy at once and how long each step takes.
 
 ## What is real
 
