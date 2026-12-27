@@ -34,7 +34,7 @@ check('each way shows its counts, its SQL and an ending of every kind it has',as
     await choose(p,way);const all=explore(way),c=count(all),bad=c.all-c.fine
     assert.equal(await p.locator('.strip').count(),c.all,way.name)
     assert.equal(await p.innerText('#every-title'),bad?`${bad} of ${c.all} stories end badly`:`All ${c.all} stories end well`)
-    assert.deepEqual(await p.locator('#code code').allInnerTexts(),way.steps.map(s=>s.sql??'the bank takes the money'))
+    assert.deepEqual(await p.locator('#code code').allInnerTexts(),way.steps.flatMap(s=>[s.sql??'the bank takes the money',...s.ifNot?[`If none is left: ${s.ifNot}`]:[]]))
     const row=p.locator('#rows tr').nth(ways.indexOf(way)).locator('td')
     assert.deepEqual((await row.allInnerTexts()).slice(0,3).map(Number),[c.all,c.twice,c.nothing])
     for(const [verdict,title] of [['twice','Sold twice!'],['nothing','Paid for nothing!'],['fine','That one works.']]){
@@ -48,6 +48,12 @@ check('with the row locked, the other person has to wait',async p=>{
   await go(p,[0]);assert.equal(await p.isDisabled('[data-who="1"]'),true);assert.match(await p.innerText('[data-who="1"]'),/has to wait/)
   await go(p,[0,0,0]);assert.equal(await p.isDisabled('[data-who="1"]'),false)
 })
+for(const size of [{width:683,height:384},{width:320,height:640}])check(`the button you press stays in view at ${size.width} pixels`,async p=>{
+  await go(p,first(ways[0],'twice').order);await p.click('#again');await go(p,[0,0,0,0])
+  await p.focus('[data-way="lock"]');await p.keyboard.press('Enter')
+  const r=await p.evaluate(()=>{const e=document.activeElement,b=e.getBoundingClientRect();return {way:e.dataset.way,top:b.top,under:innerHeight-b.bottom}})
+  assert.equal(r.way,'lock');assert.ok(r.top>=0&&r.under>=0,JSON.stringify(r))
+},{viewport:size})
 check('a strip opens its own story',async p=>{
   await go(p,first(ways[0],'fine').order);await choose(p,ways[1]);const all=explore(ways[1])
   for(const n of [0,57,187]){
