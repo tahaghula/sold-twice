@@ -7,6 +7,11 @@
 <meta name="description" content="Two people, one ticket. Decide who goes next and try to sell it twice, then see every order the steps can happen in and which fixes really work.">
 <meta name="theme-color" content="#ffe000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffe000' stroke='%23111' stroke-width='3' d='M2 9h28v5a3 3 0 0 0 0 5v5H2v-5a3 3 0 0 0 0-5z'/%3E%3Cpath stroke='%23111' stroke-width='3' d='M12 24 20 9'/%3E%3C/svg%3E">
+<meta property="og:title" content="Sold twice: break a ticket shop">
+<meta property="og:description" content="Two people, one ticket. You decide who goes next.">
+<meta property="og:image" content="https://tahaghula.github.io/sold-twice/share.png">
+<meta property="og:url" content="https://tahaghula.github.io/sold-twice/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/Bangers.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="src/style.css">
 </head>
@@ -31,8 +36,8 @@
 </section>
 <section id="compare" aria-labelledby="compare-title">
   <div class="title"><h2 id="compare-title">Which fix would you ship?</h2><p>The same two people, every order, five ways to write it.</p></div>
-  <div class="scroll" tabindex="0" role="region" aria-labelledby="compare-title"><table><thead><tr><th scope="col">Way</th><th scope="col">Orders</th><th scope="col">Two tickets</th><th scope="col">Paid for nothing</th><th scope="col">What it costs</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <p class="proof"><b>Is this real?</b> Yes. The tests run every one of these orders on a real PostgreSQL, with two connections, and compare the result with this page. <a href="https://github.com/tahaghula/sold-twice/blob/main/docs/how-it-was-measured.md">How it was measured</a></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Table: five ways compared"><table><thead><tr><th scope="col">Way</th><th scope="col">Orders</th><th scope="col">Two tickets</th><th scope="col">Paid for nothing</th><th scope="col">What it costs</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="proof"><b>Is this real?</b> Yes. The tests run every one of these orders on a real PostgreSQL, with two connections, and compare each step with this page. But orders are not odds: in a real shop the bad ones are rare, until a big sale. <a href="https://github.com/tahaghula/sold-twice/blob/main/docs/how-it-was-measured.md">How it was measured</a></p>
 </section>
 </main>
 <footer>Made by Taha Ghula. No tracking, nothing is sent anywhere. <a href="https://github.com/tahaghula/sold-twice">Source code</a></footer>
