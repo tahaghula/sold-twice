@@ -6,7 +6,9 @@ import {readFileSync} from 'node:fs'
 import pg from 'pg'
 import {ways,people,fresh,open,step,explore,count} from '../src/engine.mjs'
 const expected=JSON.parse(readFileSync(new URL('expected.json',import.meta.url))), schema=`sold_twice_${randomBytes(6).toString('hex')}`
-const everyone=Array.from({length:3},()=>new pg.Client({connectionString:process.env.DATABASE_URL??'postgres://postgres:postgres@127.0.0.1:5439/postgres'}))
+// Without DATABASE_URL: the throwaway database from CONTRIBUTING.md, on this computer only.
+const local='postgres', where=process.env.DATABASE_URL?{connectionString:process.env.DATABASE_URL}:{host:'127.0.0.1',port:5439,user:local,password:local,database:local}
+const everyone=Array.from({length:3},()=>new pg.Client(where))
 const [watcher,...buyers]=everyone, pid=[]
 
 /** Runs one step as this buyer. True when the database turned the buyer away. */
