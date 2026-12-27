@@ -1,6 +1,6 @@
 // Two buyers, one ticket. A way of selling is a list of steps; each step happens all at once, and between two steps the
 // other buyer may go first. The same steps run here on a small copy of the database and, in the tests, as the SQL shown.
-const look=again=>({name:again?'Look again':'Is one left?',sql:'SELECT tickets_left FROM shows WHERE id = 1',
+const look=(again,sql='SELECT tickets_left FROM shows WHERE id = 1')=>({name:again?'Look again':'Is one left?',sql,
   run:w=>w.left>0?null:'sold out',say:(w,no)=>no?'Oh. Sold out.':again?'Still one left.':'One left!'})
 const pay={name:'Pay',run:(w,me)=>{w.paid.push(me)},say:()=>'Paid.'}
 const less={name:'Take one off',sql:'UPDATE shows SET tickets_left = tickets_left - 1 WHERE id = 1',run:w=>{w.left--},say:w=>w.left<0?`Now ${w.left} left?`:`Now ${w.left} left.`}
@@ -11,7 +11,7 @@ export const ways=[
   about:'Look, pay, count down, hand over. Each line is right on its own.',cost:'It fails whenever both people look before either one has counted down.'},
  {id:'again',name:'Look again',steps:[look(),pay,look(true),less,ticket],
   about:'The first fix many people try: check once more, just before counting down.',cost:'It makes the gap smaller and leaves it open. Now some people also pay and get nothing.'},
- {id:'seat',name:'One ticket per seat',steps:[look(),pay,{name:'Get the ticket',sql:"INSERT INTO seats (seat, buyer) VALUES ('12A', $1)",
+ {id:'seat',name:'One ticket per seat',steps:[look(false,"SELECT 1 - count(*) AS tickets_left FROM seats WHERE seat = '12A'"),pay,{name:'Get the ticket',sql:"INSERT INTO seats (seat, buyer) VALUES ('12A', $1)",
    run:(w,me)=>w.tickets.length?'seat taken':(w.tickets.push(me),w.left--,null),say:(w,no)=>no?'Taken? But I paid!':'It’s mine!'}],
   about:'The database refuses a second ticket for the same seat, whatever the code does.',cost:'Nobody shares a seat any more. But the refusal comes after the payment, so you owe somebody a refund.'},
  {id:'lock',name:'Lock the row',steps:[{name:'Lock and look',sql:'BEGIN; SELECT tickets_left FROM shows WHERE id = 1 FOR UPDATE',waits:w=>w.lock!==null,
