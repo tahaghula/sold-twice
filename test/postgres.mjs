@@ -67,13 +67,15 @@ async function main(){
   if(wrong.length)throw new Error(`${wrong.length} orders differ from PostgreSQL ${version}. The first ones:\n${wrong.slice(0,5).join('\n')}`)
   console.log(`${total} orders replayed on PostgreSQL ${version}, two connections, every step as on the page`)
 }
-let made=false
-try{
+let made=false;const faults=[], attempt=async work=>{try{await work()}catch(e){faults.push(e)}}
+await attempt(async()=>{
   for(const c of everyone)await c.connect()
   await watcher.query(`CREATE SCHEMA ${schema}`);made=true
   await main()
-}finally{
-  // Buyers first: a transaction left open would hold up the drop. A failed drop fails the run.
-  await Promise.allSettled(buyers.map(c=>c.end()))
-  try{if(made)await watcher.query(`DROP SCHEMA ${schema} CASCADE`)}finally{await watcher.end().catch(()=>{})}
-}
+})
+// Buyers first: a transaction left open would hold up the drop. Whatever fails here fails the run as well.
+for(const c of buyers)await attempt(()=>c.end())
+if(made)await attempt(()=>watcher.query(`DROP SCHEMA ${schema} CASCADE`))
+await attempt(()=>watcher.end())
+for(const e of faults)console.log(e.stack)
+process.exitCode=faults.length?1:0
