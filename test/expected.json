@@ -1,0 +1,7 @@
+{
+  "usual": {"all": 64, "twice": 60, "nothing": 0, "fine": 4},
+  "again": {"all": 188, "twice": 120, "nothing": 64, "fine": 4},
+  "seat": {"all": 20, "twice": 0, "nothing": 18, "fine": 2},
+  "lock": {"all": 2, "twice": 0, "nothing": 0, "fine": 2},
+  "one": {"all": 6, "twice": 0, "nothing": 0, "fine": 6}
+}

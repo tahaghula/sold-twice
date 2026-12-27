@@ -1,0 +1,24 @@
+{
+  "name": "sold-twice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Two people buy the last ticket. Decide whose step comes next, then see every order and which fixes really work.",
+  "license": "MIT",
+  "author": "Taha Ghula",
+  "homepage": "https://tahaghula.github.io/sold-twice/",
+  "repository": "github:tahaghula/sold-twice",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node test/serve.mjs",
+    "test": "node test/run.mjs",
+    "docs": "node scripts/check-docs.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "pg": "8.23.1",
+    "playwright-core": "1.66.1"
+  }
+}
